@@ -1,0 +1,67 @@
+@font-face {
+  font-family: 'Archivo Etiqueta';
+  src: url('/fonts/archivo-125-800.woff2') format('woff2');
+  font-weight: 800;
+  font-stretch: 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson';
+  src: url('/fonts/atkinson-next-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson';
+  src: url('/fonts/atkinson-next-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --azul: #3b5b8a;
+  --azul-campo: #3b5b8a;   /* campo do topo e faixas */
+  --azul-texto: #3b5b8a;   /* títulos sobre papel */
+  --amarelo: #f2b33d;
+  --vermelho: #d6453d;
+  --campo: #a39578;
+  --fundo: #eef2f7;
+  --papel: #ffffff;
+  --tinta: #17233a;
+  --tinta-2: #4a5872;
+  --sobre-azul: #ffffff;
+  --tinta-fixa: #17233a;   /* texto sobre amarelo, nos dois temas */
+
+  --f-titulo: 'Archivo Etiqueta', 'Arial Black', system-ui, sans-serif;
+  --f-texto: 'Atkinson', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-pequeno: 0.875rem;                                  /* 14 */
+  --t-corpo: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);   /* 17–18 */
+  --t-qtd: 1.75rem;                                       /* 28 */
+  --t-h1: clamp(2.75rem, 1.8rem + 4.6vw, 4.5rem);
+
+  --gutter: 16px;
+  --raio: 6px;
+  --toque: 44px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rapido: 150ms;
+  --medio: 300ms;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --azul-campo: #2e4a73;
+    --azul-texto: #9db8e3;
+    --vermelho: #e2605a;
+    --fundo: #111a27;
+    --papel: #1b2638;
+    --tinta: #e9eef6;
+    --tinta-2: #aeb9cb;
+  }
+}
