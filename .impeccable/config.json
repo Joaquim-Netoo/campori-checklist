@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/componentes.css"
+        ],
+        "createdAt": "2026-11-28T17:33:25.544Z",
+        "reason": "Claude triage: L31 is .etiqueta__canhoto::before, a 6px row of round perforation dots across the luggage-tag stub, not a colored card border; rendered detect on the live page reports 0 side-tab"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T17:33:25.690Z",
+        "reason": "Claude triage: sizes come from CSS clamp()/cqi the static HTML scan can't resolve; rendered page has h1 ~72px and MOCHILA/MALA up to 168px over 18px body (>4x); rendered detect reports no flat hierarchy"
+      }
+    ]
+  }
+}
