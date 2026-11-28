@@ -22,6 +22,7 @@ Checklist de viagem · Escudeiros de Cristo · Campori Barretos
 
 | 9 | Folhas com textura de papel amassado | Dois ladrilhos de 600 px gerados com filtros SVG (vincos com `feTurbulence` + luz rasante), sem imagem paga: `papel-claro.webp` (20 KB, `multiply` no tema claro) e `papel.webp` (42 KB, `soft-light` no escuro). Aplicados na etiqueta, nas folhas, nos cabeçalhos coloridos, nos tíquetes e nas faixas de grupo. Saem na impressão. Gerador: `scripts/papel.mjs`. |
 | 10 | Ao marcar, riscar como caneta | Traço azul de esferográfica, levemente torto, sobre o nome do item: um por linha quando o nome quebra, desenhado com GSAP (stroke-dashoffset, ~0,2–0,3 s por linha). O traço de cada item é sempre o mesmo (semente no `id`). Desmarcar apaga na hora; "Não preciso" também risca. Itens já marcados aparecem riscados ao abrir a página; os riscos se refazem quando a largura muda. |
+| 11 | Itens novos (lista da diretoria) | **Mala:** 5 calças e 5 shorts separados (shorts com "Use a modéstia cristã na escolha"; o `id` antigo de "Calças ou shorts" ficou com as calças), capa de chuva, e grupo novo **Itens pessoais** (desodorante ou perfume, Bíblia, Lição da Escola Sabatina, garrafa de ferro). **Mochila:** grupo novo **Para o ônibus** (coberta e travesseiro, fora da mochila). **Meninas:** bermuda para usar com o maiô na piscina, no grupo da volta. Totais: 42 itens (meninos) e 46 (meninas). |
 
 Custo medido: JS inicial foi de 5,7 KB para 51 KB gzip (GSAP + ScrollTrigger). Lighthouse celular (com papel e caneta): Performance 98, Acessibilidade 100, Boas práticas 100, SEO 100; LCP 2,0 s (antes 1,0 s, porque a página fica atrás da abertura).
 
@@ -69,7 +70,7 @@ Decidi não usar:
 
 ## Verificação (28/11/2026)
 
-- Testes da lógica (Vitest): 34 passando.
+- Testes da lógica (Vitest): 36 passando.
 - Validação ponta a ponta (`scripts/validar.mjs`, build de produção): tudo certo — conteúdo das duas abas, faixas de cor 25/28/74/77/97/100%, persistência, abas independentes, `#meninas` direto, "Não preciso", 100% abre a mala 3D, Esc fecha e libera o canvas, recarregar em 100% não dispara, "Ver a mala fechando", desmarcar com confirmação, WhatsApp, copiar link, reduced motion e chunk 3D bloqueado mostram o SVG, three/gsap fora do carregamento inicial, sem CDN, teclado, página sem localStorage.
 - Lighthouse celular: Performance 100, Acessibilidade 100, Boas práticas 100, SEO 100 (LCP 1,0 s, CLS 0, TBT 0 ms).
 - JS inicial: 5,7 KB gzip. Chunk 3D (sob demanda): 160 KB gzip.

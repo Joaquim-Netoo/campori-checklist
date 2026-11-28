@@ -13,14 +13,14 @@ describe('calcular', () => {
   const itens = itensDaAba('meninos');
 
   it('vazio', () => {
-    expect(calcular(itens, {})).toEqual({ total: 34, resolvidos: 0, pct: 0, faixa: 'vermelho' });
+    expect(calcular(itens, {})).toEqual({ total: 42, resolvidos: 0, pct: 0, faixa: 'vermelho' });
   });
 
   it('"nao-preciso" conta como resolvido', () => {
     expect(calcular(itens, { 'mochila-remedios': 'nao-preciso' }).resolvidos).toBe(1);
   });
 
-  it('arredonda para baixo: 33 de 34 não vira 100', () => {
+  it('arredonda para baixo: 41 de 42 não vira 100', () => {
     const estado = Object.fromEntries(itens.slice(1).map((i) => [i.id, 'marcado' as const]));
     const p = calcular(itens, estado);
     expect(p.pct).toBe(97);

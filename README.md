@@ -19,7 +19,7 @@ Tudo fica em um arquivo só: **`src/data/checklist.ts`**.
    - `obs`: observação em letra menor (opcional), ex.: `obs: 'No mínimo'`.
    - Para destacar uma palavra em negrito, escreva `**assim**` dentro do `texto` (ex.: `'**Pacote** de lenço umedecido com álcool 70'`).
    - `genero`: `'todos'`, `'meninos'` ou `'meninas'`.
-   - `secao`: `'mochila'`, `'volta'` (passeio), `'roupas'`, `'higiene'` ou `'acampamento'`.
+   - `secao`: `'mochila'`, `'onibus'` (vai na mão, fora da mochila), `'volta'` (passeio), `'roupas'`, `'higiene'`, `'pessoais'` ou `'acampamento'`.
 3. **Mudar** um item: altere `qtd`, `texto` ou `obs`. **Não mude o `id`**, porque é ele que guarda o que cada pessoa já marcou.
 4. **Acrescentar**: copie uma linha e dê um `id` novo (ex.: `'mala-repelente'`). O item novo aparece desmarcado para todo mundo.
 5. **Tirar**: apague a linha.
