@@ -19,11 +19,18 @@ Não conta: plano de camisetas e itens da unidade.
 
 ## Fontes
 
-_A definir no plano de design (frontend-design / design-taste-frontend)._
+- **Títulos:** Archivo (variável, largura 125, peso 800): letreiro de ônibus / etiqueta impressa.
+- **Leitura:** Atkinson Hyperlegible Next (400/700); reserva: Atkinson Hyperlegible.
+- Fontes sorteadas pela design-taste-frontend (Bodoni Moda/Jost; Libre Franklin/Source Serif 4) foram recusadas: não lembram ônibus e serifa/didone prejudica leitura no celular.
+
+Plano visual completo: `.decibel/specs/2026-11-28-plano-visual.md`.
 
 ## Skills
 
 Instaladas e disponíveis: design-taste-frontend, impeccable, gsap-*, threejs-*, emil-design-eng.
+
+Usadas com ressalvas:
+- **design-taste-frontend:** usada para a direção (`page-is-the-object`: a página é a etiqueta de bagagem). Não segui o piso de 4 fotos reais nem o piso de 8 elementos animados / cortina no rodapé: o briefing pede clareza, uma animação por seção no máximo e Lighthouse ≥ 90.
 
 Não usadas:
 - Decibel Designer (pensamento lateral do brainstorming): ferramenta não disponível neste ambiente.
