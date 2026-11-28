@@ -1,0 +1,81 @@
+/* ── Ícones ─────────────────────────────────────────────── */
+.ico {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ── Topo: etiqueta de bagagem ──────────────────────────── */
+.topo { background: var(--azul-campo); color: var(--sobre-azul); padding: 24px var(--gutter) 24px; }
+.topo__dentro { max-width: 1376px; margin: 0 auto; }
+.etiqueta {
+  position: relative; background: var(--papel); color: var(--tinta);
+  padding: 28px 16px 0 52px; max-width: 760px;
+  /* cantos de cima cortados, como etiqueta de bagagem */
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%, 0 24px);
+  border-radius: 0 0 var(--raio) var(--raio);
+}
+/* furo com ilhós amarelo */
+.etiqueta__furo {
+  position: absolute; left: 16px; top: 32px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--azul-campo); box-shadow: 0 0 0 5px var(--amarelo);
+}
+.etiqueta__clube { font-weight: 700; color: var(--azul-texto); }
+/* "da viagem" mede ~6,2× o corpo da fonte: no celular o tamanho sai da largura disponível (2 linhas sempre) */
+.etiqueta__titulo { font-size: min(var(--t-h1), calc((100vw - 2 * var(--gutter) - 68px) / 6.3)); color: var(--azul-texto); margin-top: 10px; }
+.etiqueta__texto { margin-top: 14px; max-width: 36ch; }
+
+/* canhoto destacável, separado por picote de pontos redondos */
+.etiqueta__canhoto {
+  position: relative; margin: 24px -16px 0 -52px; padding: 22px 16px 20px;
+}
+.etiqueta__canhoto::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: radial-gradient(circle at 3px 3px, var(--azul-campo) 2.6px, transparent 3.2px) 0 0 / 13px 6px repeat-x;
+}
+
+.dias { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 6px; }
+.dias__blocos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+.dias__blocos i { aspect-ratio: 1; border-radius: 3px; }
+.dias__fase--mochila i { background: var(--amarelo); }
+.dias__fase--mala i { background: var(--azul-bloco, var(--azul)); }
+/* celular: "Ônibus" / "mochila" em duas linhas, sem ícone, para caber em 3 colunas de 12 */
+.dias__rotulo { display: block; margin-top: 8px; font-size: var(--t-pequeno); font-weight: 700; line-height: 1.25; }
+.dias__rotulo .ico { display: none; }
+.dias__sep { display: none; }
+.dias__bagagem { display: block; font-weight: 400; }
+.dias__quando { display: block; font-size: var(--t-pequeno); color: var(--tinta-2); line-height: 1.3; }
+
+.topo__lado { margin-top: 20px; }
+/* letreiro de destino, como o do ônibus */
+.letreiro {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  font-family: var(--f-titulo); font-weight: 800; font-stretch: 125%; letter-spacing: -0.01em;
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.5rem); line-height: 1; color: var(--amarelo);
+}
+.letreiro__seta { width: 1.4em; height: 0.6em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.topo__saida { margin-top: 12px; max-width: 46ch; }
+
+@media (min-width: 480px) {
+  .dias__rotulo { display: flex; gap: 4px; align-items: center; }
+  .dias__rotulo .ico { display: block; }
+  .dias__sep { display: inline; white-space: pre; }
+  .dias__bagagem { display: inline; font-weight: 700; }
+}
+
+@media (min-width: 768px) {
+  .topo { padding-top: 40px; padding-bottom: 40px; }
+  .etiqueta { padding: 36px 36px 0 84px; }
+  .etiqueta__furo { left: 30px; top: 40px; }
+  .etiqueta__titulo { font-size: var(--t-h1); }
+  .etiqueta__canhoto { margin-left: -84px; margin-right: -36px; padding: 24px 36px 28px 84px; }
+  .dias { gap: 10px; }
+  .dias__blocos { gap: 6px; }
+}
+
+@media (min-width: 1024px) {
+  .topo__dentro { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .topo__lado { margin: 0 0 8px; }
+  .letreiro { flex-direction: column; align-items: flex-start; font-size: clamp(2.5rem, 1rem + 3vw, 4rem); }
+  .letreiro__seta { width: 1.1em; transform: rotate(90deg); margin: 6px 0 6px 0.2em; }
+  .topo__saida { margin-top: 24px; font-size: 1.25rem; }
+}
