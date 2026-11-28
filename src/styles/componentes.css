@@ -17,7 +17,7 @@
 /* furo com ilhós amarelo */
 .etiqueta__furo {
   position: absolute; left: 16px; top: 32px; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--azul-campo); box-shadow: 0 0 0 5px var(--amarelo);
+  background: var(--azul-campo); box-shadow: 0 0 0 5px var(--amarelo); /* taste-skill-ignore: anel do ilhós da etiqueta, não sombra */
 }
 .etiqueta__clube { font-weight: 700; color: var(--azul-texto); }
 /* "da viagem" mede ~6,2× o corpo da fonte: no celular o tamanho sai da largura disponível (2 linhas sempre) */
@@ -30,7 +30,7 @@
 }
 .etiqueta__canhoto::before {
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px;
-  background: radial-gradient(circle at 3px 3px, var(--azul-campo) 2.6px, transparent 3.2px) 0 0 / 13px 6px repeat-x;
+  background: radial-gradient(circle at 3px 3px, var(--azul-campo) 2.6px, transparent 3.2px) 0 0 / 13px 6px repeat-x; /* taste-skill-ignore: pontos do picote, forma e não degradê */
 }
 
 .dias { display: grid; grid-template-columns: 3fr 6fr 3fr; gap: 6px; }
@@ -194,7 +194,7 @@
 .item__opcional { color: var(--tinta-2); }
 .item__caixa {
   width: 32px; height: 32px; border-radius: var(--raio); display: grid; place-items: center;
-  background: var(--fundo); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tinta-2), transparent 55%);
+  background: var(--fundo); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tinta-2), transparent 55%); /* taste-skill-ignore: contorno de controle de formulário */
   transition: transform var(--rapido) var(--ease-out);
 }
 .item__caixa svg {
@@ -203,7 +203,7 @@
 }
 .item__linha:active .item__caixa { transform: scale(0.96); }
 /* marcado: check se desenha em 200 ms; desmarcar é instantâneo (sem transição no estado padrão) */
-.item__check:checked + .item__linha .item__caixa { background: var(--amarelo); box-shadow: none; }
+.item__check:checked + .item__linha .item__caixa { background: var(--amarelo); box-shadow: none; } /* taste-skill-ignore: remove o contorno */
 .item__check:checked + .item__linha .item__caixa svg { stroke-dashoffset: 0; transition: stroke-dashoffset 200ms var(--ease-out); }
 .item__check:checked + .item__linha .item__texto,
 .item__check:checked + .item__linha .item__qtd,
@@ -238,8 +238,8 @@
   background: var(--papel); padding: 20px 20px 34px;
   /* borda de baixo em zigue-zague, como canhoto de passagem */
   --z: 12px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; /* taste-skill-ignore: máscara do zigue-zague */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; /* taste-skill-ignore: máscara do zigue-zague */
 }
 .tiquete__titulo { display: flex; gap: 10px; align-items: center; font-size: 1.75rem; color: var(--azul-texto); }
 .tiquete__passos { list-style: decimal; padding-left: 1.6em; margin-top: 14px; display: grid; gap: 14px; }
@@ -249,7 +249,7 @@
 .passo__cor--escudeiros { background: var(--azul-bloco, var(--azul)); }
 .passo__cor--especial { background: var(--amarelo); }
 .passo__cor--campo { background: var(--campo); }
-.passo__cor--nenhuma { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta-2); }
+.passo__cor--nenhuma { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta-2); } /* taste-skill-ignore: quadrado vazio da legenda */
 .legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: var(--t-pequeno); font-weight: 700; }
 .legenda li { display: flex; align-items: center; }
 
@@ -262,7 +262,7 @@
 }
 .botao:active { transform: scale(0.97); }
 .botao--principal { background: var(--amarelo); color: var(--tinta-fixa); }
-.botao--leve { background: transparent; color: var(--sobre-azul); box-shadow: inset 0 0 0 2px currentColor; }
+.botao--leve { background: transparent; color: var(--sobre-azul); box-shadow: inset 0 0 0 2px currentColor; } /* taste-skill-ignore: botão de contorno sobre o azul */
 .botao--perigo { background: #c93b33; color: #fff; }
 .botao--sobre-papel { background: var(--fundo); }
 
@@ -281,7 +281,7 @@
 /* ── Diálogos ───────────────────────────────────────────── */
 .confirmar, .conclusao {
   border: 0; border-radius: var(--raio); background: var(--papel); color: var(--tinta);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 0.35);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.35); /* taste-skill-ignore: diálogo modal flutua de verdade */
 }
 .confirmar::backdrop, .conclusao::backdrop { background: rgb(23 35 58 / 0.7); }
 .confirmar { width: min(92vw, 420px); padding: 24px; }
