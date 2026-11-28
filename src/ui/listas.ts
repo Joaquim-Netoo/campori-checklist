@@ -20,7 +20,7 @@ function itemHTML(i: Item, marca: Marca | undefined): string {
   <input class="item__check vh" type="checkbox" id="${id}" data-item="${i.id}"${marca === 'marcado' ? ' checked' : ''}>
   <label class="item__linha" for="${id}">
     ${qtd}
-    <span class="item__texto">${comDestaque(i.texto)}${opcional}${obs}</span>
+    <span class="item__texto"><span class="item__nome">${comDestaque(i.texto)}</span>${opcional}${obs}</span>
     <span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
   </label>${naoPreciso}
 </li>`;

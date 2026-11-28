@@ -6,7 +6,8 @@
   }
   @page { margin: 14mm; }
   body { background: #fff; font-size: 11pt; }
-  .abertura, .painel, .acoes, .confirmar, .conclusao, .item__nao, .folha__pronta, .etiqueta__furo, .letreiro, .folha__conta { display: none !important; }
+  .etiqueta, .folha, .folha__cabeca, .tiquete, .grupo__cabeca, .unidade { background-image: none !important; }
+  .item__risco, .abertura, .painel, .acoes, .confirmar, .conclusao, .item__nao, .folha__pronta, .etiqueta__furo, .letreiro, .folha__conta { display: none !important; }
   .topo { padding: 0; }
   .topo__dentro { display: block; }
   .etiqueta { clip-path: none; padding: 0; max-width: none; }

@@ -64,6 +64,14 @@ async function trocar(page, aba) {
   // 3. Persistência e independência das abas
   await page.reload();
   ok((await page.locator('.item__check:checked').count()) === 26, 'recarregar mantém 26 marcados');
+  ok((await page.locator('.item .item__risco').count()) === 26, 'os 26 itens marcados aparecem riscados depois de recarregar');
+  const kit = page.locator('.item[data-id="mochila-kit-higiene"]');
+  ok((await kit.locator('.item__risco path').count()) === (await kit.locator('.item__nome').evaluate((n) => [...n.getClientRects()].filter((r) => r.width > 4).length)), 'nome em duas linhas leva um risco por linha');
+  await page.locator('.item[data-id="mochila-calcas"] .item__check').uncheck({ force: true });
+  ok((await page.locator('.item[data-id="mochila-calcas"] .item__risco').count()) === 0, 'desmarcar apaga o risco na hora');
+  await page.locator('.item[data-id="mochila-calcas"] .item__check').check({ force: true });
+  ok((await page.locator('.item[data-id="mochila-calcas"] .item__risco path').count()) === 1, 'marcar risca o nome com a caneta');
+  ok((await page.locator('.folha').first().evaluate((f) => getComputedStyle(f).backgroundImage)).includes('papel'), 'folha com textura de papel amassado');
   await trocar(page, 'meninas');
   ok((await page.locator('.item__check:checked').count()) === 0, 'meninas tem progresso próprio');
   await trocar(page, 'meninos');
@@ -108,6 +116,7 @@ async function trocar(page, aba) {
   await page.locator('[data-desmarcar]').click();
   await page.locator('[data-confirmar]').click();
   ok((await page.locator('.item__check:checked').count()) === 0 && (await faixa(page)) === 'vermelho', 'Desmarcar zera a aba');
+  ok((await page.locator('.item__risco').count()) === 0, 'Desmarcar tudo apaga todos os riscos');
   ok(await page.evaluate(() => document.activeElement?.matches('[data-desmarcar]')), 'foco volta para "Desmarcar tudo"');
 
   // 6. WhatsApp e copiar

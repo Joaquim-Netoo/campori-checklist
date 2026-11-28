@@ -50,6 +50,9 @@
   --tinta-2: #4a5872;
   --sobre-azul: #ffffff;
   --tinta-fixa: #17233a;   /* texto sobre amarelo, nos dois temas */
+  --papel-textura: url('/papel-claro.webp'); /* papel amassado: vincos sombreiam o papel claro */
+  --papel-mistura: multiply;
+  --caneta: #2546b8;       /* tinta de caneta esferográfica azul, para riscar os itens */
 
   --f-titulo: 'Archivo Etiqueta', 'Arial Black', system-ui, sans-serif;
   --f-texto: 'Numeros', 'Atkinson', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -81,5 +84,8 @@
     --papel: #1b2638;
     --tinta: #e9eef6;
     --tinta-2: #aeb9cb;
+    --papel-textura: url('/papel.webp'); /* no escuro: vinco escurece, dobra clareia */
+    --papel-mistura: soft-light;
+    --caneta: #8fb0ff;
   }
 }

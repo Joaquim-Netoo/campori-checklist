@@ -12,6 +12,7 @@ import { atualizarBarra } from './ui/barra';
 import { atualizarLinks, iniciarAcoes } from './ui/acoes';
 import { abrirConclusao } from './celebration/conclusao';
 import { iniciarAnimacoes, recalcularGatilhos } from './ui/animacoes';
+import { apagarRisco, riscar, riscarTodos, vigiarRiscos } from './ui/risco';
 
 const armazem = armazemSeguro();
 const reduz = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,6 +26,7 @@ function montarAba(): void {
   estado = carregar(aba, itens, armazem);
   renderLista('mochila', itens, estado);
   renderLista('mala', itens, estado);
+  riscarTodos();
   zerarMemoriaDeCompletas();
   document.querySelectorAll<HTMLButtonElement>('.aba').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.aba === aba)));
   atualizarLinks(aba);
@@ -44,6 +46,11 @@ function marcar(id: string, marca: Marca | undefined): void {
   else delete estado[id];
   salvar(aba, estado, armazem);
   atualizarItem(id, marca);
+  const li = document.querySelector<HTMLElement>(`.item[data-id="${id}"]`);
+  if (li) {
+    if (marca) riscar(li, true); // caneta passa sobre o nome
+    else apagarRisco(li); // desmarcar é instantâneo
+  }
   atualizar(true);
 }
 
@@ -92,4 +99,5 @@ iniciarAcoes({
 salvarAba(aba, armazem);
 if (!abaDoHash(location.hash)) history.replaceState(null, '', `#${aba}`);
 montarAba();
+vigiarRiscos();
 void iniciarAnimacoes();
