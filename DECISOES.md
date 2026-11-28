@@ -20,7 +20,10 @@ Checklist de viagem · Escudeiros de Cristo · Campori Barretos
 | 7 | Animações com GSAP | GSAP + ScrollTrigger agora fazem parte do carregamento inicial (pedido explícito; o briefing original deixava o GSAP só para os 100%). Uma entrada por seção, disparada uma vez; contagem do % da barra; tudo desligado com "reduzir movimento". |
 | 8 | Tela de carregamento com a logo do clube | Logo extraída do PDF enviado (JPEG 1343×1600), fundo preto trocado por transparência só a partir das bordas, salva em WebP (26 KB / 12 KB). Aparece **uma vez por sessão** (recarregar não mostra de novo), fica no mínimo 0,9 s e no máximo 2,5 s, e sobe como cortina. Se o script falhar, um CSS de reserva a tira da frente em 3,5 s. |
 
-Custo medido: JS inicial foi de 5,7 KB para 51 KB gzip (GSAP + ScrollTrigger). Lighthouse celular: Performance 99, Acessibilidade 100, Boas práticas 100, SEO 100; LCP 1,9 s (antes 1,0 s, porque a página fica atrás da abertura).
+| 9 | Folhas com textura de papel amassado | Dois ladrilhos de 600 px gerados com filtros SVG (vincos com `feTurbulence` + luz rasante), sem imagem paga: `papel-claro.webp` (20 KB, `multiply` no tema claro) e `papel.webp` (42 KB, `soft-light` no escuro). Aplicados na etiqueta, nas folhas, nos cabeçalhos coloridos, nos tíquetes e nas faixas de grupo. Saem na impressão. Gerador: `scripts/papel.mjs`. |
+| 10 | Ao marcar, riscar como caneta | Traço azul de esferográfica, levemente torto, sobre o nome do item: um por linha quando o nome quebra, desenhado com GSAP (stroke-dashoffset, ~0,2–0,3 s por linha). O traço de cada item é sempre o mesmo (semente no `id`). Desmarcar apaga na hora; "Não preciso" também risca. Itens já marcados aparecem riscados ao abrir a página; os riscos se refazem quando a largura muda. |
+
+Custo medido: JS inicial foi de 5,7 KB para 51 KB gzip (GSAP + ScrollTrigger). Lighthouse celular (com papel e caneta): Performance 98, Acessibilidade 100, Boas práticas 100, SEO 100; LCP 2,0 s (antes 1,0 s, porque a página fica atrás da abertura).
 
 ## Consequências no cálculo da barra
 
