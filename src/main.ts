@@ -11,6 +11,7 @@ import { renderCamisetas } from './ui/camisetas';
 import { atualizarBarra } from './ui/barra';
 import { atualizarLinks, iniciarAcoes } from './ui/acoes';
 import { abrirConclusao } from './celebration/conclusao';
+import { iniciarAnimacoes, recalcularGatilhos } from './ui/animacoes';
 
 const armazem = armazemSeguro();
 const reduz = matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,6 +57,7 @@ async function trocarAba(nova: Aba): Promise<void> {
   history.replaceState(null, '', `#${aba}`);
   montarAba();
   conteudo.classList.remove('is-trocando');
+  recalcularGatilhos();
 }
 
 document.addEventListener('change', (e) => {
@@ -90,3 +92,4 @@ iniciarAcoes({
 salvarAba(aba, armazem);
 if (!abaDoHash(location.hash)) history.replaceState(null, '', `#${aba}`);
 montarAba();
+void iniciarAnimacoes();

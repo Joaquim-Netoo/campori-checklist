@@ -33,46 +33,48 @@ async function trocar(page, aba) {
 {
   const { ctx, page, erros } = await nova();
   await page.goto(url + '#meninas');
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   ok((await page.locator('.aba[data-aba="meninas"]').getAttribute('aria-pressed')) === 'true', '#meninas abre na aba certa');
-  ok((await page.locator('.item').count()) === 38, 'meninas tem 38 itens com checkbox');
+  ok((await page.locator('.item').count()) === 37, 'meninas tem 37 itens com checkbox');
   ok((await page.locator('.item__texto', { hasText: /^Calcinhas/ }).count()) === 2, 'calcinhas na mochila e na mala');
   ok((await page.locator('.item[data-id="mochila-calcinhas"] .item__qtd').textContent()) === '5', '5 calcinhas na mochila');
   ok((await page.locator('.item__texto', { hasText: /^Maiô/ }).count()) === 1, 'maiô na volta');
   ok((await page.locator('.item[data-id="roupas-sapatilha"] .item__obs').textContent()) === 'Não esquecer a meia branca', 'sapatilha com observação');
   await trocar(page, 'meninos');
-  ok((await page.locator('.item').count()) === 35, 'meninos tem 35 itens com checkbox');
+  ok((await page.locator('.item').count()) === 34, 'meninos tem 34 itens com checkbox');
   ok((await page.locator('.item[data-id="mochila-cuecas"] .item__qtd').textContent()) === '5', '5 cuecas na mochila');
+  ok((await page.locator('.item[data-id="mochila-alcool"]').count()) === 0 && (await page.locator('.item[data-id="mochila-lenco-umedecido"] strong').textContent()) === 'Pacote', 'álcool 70 junto do lenço, com "Pacote" em destaque');
   ok(page.url().endsWith('#meninos'), 'URL muda para #meninos');
   ok((await page.locator('.unidade').count()) === 1 && (await page.locator('.unidade input').count()) === 0, 'unidade é informativa, sem checkbox');
   ok((await page.locator('h1').count()) === 1, 'um único h1');
   ok((await page.getByText('2 de janeiro de 2027').count()) === 1, 'data aparece uma vez só');
 
-  // 2. Faixas de cor (35 itens)
-  await marcarN(page, 9);
-  ok((await faixa(page)) === 'vermelho', `25% vermelho (${await pct(page)}%)`);
+  // 2. Faixas de cor (34 itens: 8→23%, 9→26%, 25→73%, 26→76%)
+  await marcarN(page, 8);
+  ok((await faixa(page)) === 'vermelho', `23% vermelho (${await pct(page)}%)`);
   await marcarN(page, 1);
-  ok((await faixa(page)) === 'amarelo', `28% amarelo (${await pct(page)}%)`);
+  ok((await faixa(page)) === 'amarelo', `26% amarelo (${await pct(page)}%)`);
   await marcarN(page, 16);
-  ok((await faixa(page)) === 'amarelo', `74% amarelo (${await pct(page)}%)`);
+  ok((await faixa(page)) === 'amarelo', `73% amarelo (${await pct(page)}%)`);
   await marcarN(page, 1);
-  ok((await faixa(page)) === 'azul', `77% azul (${await pct(page)}%)`);
-  ok((await page.locator('[data-conta="mochila"]').textContent()) === '17 de 17', 'contador da mochila no título');
+  ok((await faixa(page)) === 'azul', `76% azul (${await pct(page)}%)`);
+  ok((await page.locator('[data-conta="mochila"]').textContent()) === '16 de 16', 'contador da mochila no título');
   ok(await page.locator('[data-pronta="mochila"]').isVisible(), 'selo "Pronta" na mochila completa');
 
   // 3. Persistência e independência das abas
   await page.reload();
-  ok((await page.locator('.item__check:checked').count()) === 27, 'recarregar mantém 27 marcados');
+  ok((await page.locator('.item__check:checked').count()) === 26, 'recarregar mantém 26 marcados');
   await trocar(page, 'meninas');
   ok((await page.locator('.item__check:checked').count()) === 0, 'meninas tem progresso próprio');
   await trocar(page, 'meninos');
-  ok((await page.locator('.item__check:checked').count()) === 27, 'voltar para meninos mantém o progresso');
+  ok((await page.locator('.item__check:checked').count()) === 26, 'voltar para meninos mantém o progresso');
 
   // 4. Não preciso + 100% + conclusão
   // remédios estava marcado: troca para "Não preciso" (continua resolvido)
   await page.locator('.item__nao').click();
   ok((await page.locator('.item[data-id="mochila-remedios"]').getAttribute('data-marca')) === 'nao-preciso', '"Não preciso" marca remédios');
   ok(!(await page.locator('.item[data-id="mochila-remedios"] .item__check').isChecked()), '"Não preciso" desmarca o checkbox');
-  ok((await page.locator('.barra__conta').textContent()) === '27 de 35 itens', '"Não preciso" conta como resolvido');
+  ok((await page.locator('.barra__conta').textContent()) === '26 de 34 itens', '"Não preciso" conta como resolvido');
   const outros = page.locator('.item:not([data-id="mochila-remedios"]) .item__check:not(:checked)');
   const faltam = await outros.count();
   for (let i = 0; i < faltam - 1; i++) await outros.first().check({ force: true });
@@ -129,7 +131,8 @@ async function trocar(page, aba) {
 {
   const { ctx, page } = await nova({ reducedMotion: 'reduce' });
   await page.goto(url + '#meninos');
-  await marcarN(page, 35);
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  await marcarN(page, 34);
   await page.waitForTimeout(400);
   ok(await page.locator('.conclusao__fallback').isVisible(), 'reduced motion mostra a mala em SVG');
   ok((await page.locator('.conclusao__palco canvas').count()) === 0, 'reduced motion não carrega o 3D');
@@ -141,7 +144,8 @@ async function trocar(page, aba) {
   const { ctx, page } = await nova();
   await page.route(/mala3d.*\.js/, (r) => r.abort());
   await page.goto(url + '#meninos');
-  await marcarN(page, 35);
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  await marcarN(page, 34);
   await page.waitForTimeout(1000);
   ok(await page.locator('.conclusao__fallback').isVisible(), 'chunk 3D bloqueado mostra a mala em SVG');
   await ctx.close();
@@ -153,7 +157,8 @@ async function trocar(page, aba) {
   const pedidos = [];
   page.on('request', (r) => pedidos.push(r.url()));
   await page.goto(url + '#meninos', { waitUntil: 'networkidle' });
-  ok(!pedidos.some((u) => /mala3d/.test(u)), 'three/gsap não carregam no início');
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  ok(!pedidos.some((u) => /mala3d/.test(u)), 'o 3D (three) não carrega no início');
   ok(!pedidos.some((u) => !u.startsWith(url) && !u.startsWith('data:')), 'nenhuma dependência externa (sem CDN)');
   await ctx.close();
 }
@@ -162,6 +167,7 @@ async function trocar(page, aba) {
 {
   const { ctx, page } = await nova();
   await page.goto(url + '#meninos');
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   await page.keyboard.press('Tab');
   ok(await page.evaluate(() => document.activeElement?.matches('.aba[data-aba="meninos"]')), 'Tab 1: aba Meninos');
   await page.keyboard.press('Tab');
@@ -181,9 +187,38 @@ async function trocar(page, aba) {
   const { ctx, page, erros } = await nova();
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }));
   await page.goto(url + '#meninos');
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   await marcarN(page, 3);
-  ok((await page.locator('.barra__conta').textContent()) === '3 de 35 itens', 'sem storage: marca normalmente');
+  ok((await page.locator('.barra__conta').textContent()) === '3 de 34 itens', 'sem storage: marca normalmente');
   ok(erros.length === 0, `sem storage: sem erros ${erros.join(' | ')}`);
+  await ctx.close();
+}
+
+// 13. Abertura com a logo: aparece, sai sozinha e não repete na mesma sessão
+{
+  const { ctx, page, erros } = await nova();
+  await page.goto(url + '#meninos');
+  ok(await page.locator('.abertura').isVisible(), 'abertura aparece na primeira visita');
+  ok(await page.locator('.abertura__logo').evaluate((img) => img.complete && img.naturalWidth > 0), 'logo do clube carregada');
+  const t0 = Date.now();
+  await page.locator('.abertura').waitFor({ state: 'detached', timeout: 4000 }).catch(() => {});
+  const ms = Date.now() - t0;
+  ok((await page.locator('.abertura').count()) === 0, `abertura sai sozinha (${ms} ms depois do carregamento)`);
+  ok((await page.locator('.etiqueta').evaluate((e) => getComputedStyle(e).opacity)) === '1', 'topo visível depois da abertura');
+  await page.reload();
+  ok(!(await page.locator('.abertura').isVisible()), 'abertura não repete na mesma sessão');
+  ok(erros.length === 0, `abertura sem erros ${erros.join(' | ')}`);
+  await ctx.close();
+}
+
+// 14. Script bloqueado: a abertura some sozinha pelo CSS de reserva
+{
+  const { ctx, page } = await nova();
+  await page.route(/assets\/index-.*\.js/, (r) => r.abort());
+  await page.goto(url + '#meninos');
+  await page.waitForTimeout(4200);
+  const tapando = await page.evaluate(() => !!document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.abertura'));
+  ok(!tapando, 'sem script, a abertura sai da frente em ~3,5 s');
   await ctx.close();
 }
 

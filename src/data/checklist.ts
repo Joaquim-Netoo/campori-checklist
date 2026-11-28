@@ -5,6 +5,7 @@
 // • genero: 'todos', 'meninos' ou 'meninas'.
 // • secao: 'mochila' | 'volta' | 'roupas' | 'higiene' | 'acampamento'.
 // • opcional: true mostra o botão "Não preciso".
+// • destaque: escreva **assim** no texto para a palavra sair em negrito.
 // ─────────────────────────────────────────────────────────────
 
 export type Aba = 'meninos' | 'meninas';
@@ -36,8 +37,7 @@ export const itens: Item[] = [
   { id: 'mochila-creme-dental', qtd: 1, texto: 'Creme dental', genero: 'todos', secao: 'mochila' },
   { id: 'mochila-escova', qtd: 1, texto: 'Escova de dente', genero: 'todos', secao: 'mochila' },
   { id: 'mochila-papel-higienico', qtd: 1, texto: 'Papel higiênico', genero: 'todos', secao: 'mochila' },
-  { id: 'mochila-lenco-umedecido', qtd: 1, texto: 'Lenço umedecido', genero: 'todos', secao: 'mochila' },
-  { id: 'mochila-alcool', qtd: 1, texto: 'Álcool 70', genero: 'todos', secao: 'mochila' },
+  { id: 'mochila-lenco-umedecido', qtd: 1, texto: '**Pacote** de lenço umedecido com álcool 70', obs: 'Um pacote só: não precisa levar álcool à parte', genero: 'todos', secao: 'mochila' },
   { id: 'mochila-toalha', qtd: 1, texto: 'Toalha', genero: 'todos', secao: 'mochila' },
   { id: 'mochila-chinelo', qtd: 1, texto: 'Chinelo', genero: 'todos', secao: 'mochila' },
   { id: 'mochila-garrafa', qtd: 1, texto: 'Garrafa de água', obs: 'Não pode ser de ferro', genero: 'todos', secao: 'mochila' },

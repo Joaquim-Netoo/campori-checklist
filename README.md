@@ -17,6 +17,7 @@ Tudo fica em um arquivo só: **`src/data/checklist.ts`**.
    - `qtd`: a quantidade (use `null` quando não houver número).
    - `texto`: o nome do item.
    - `obs`: observação em letra menor (opcional), ex.: `obs: 'No mínimo'`.
+   - Para destacar uma palavra em negrito, escreva `**assim**` dentro do `texto` (ex.: `'**Pacote** de lenço umedecido com álcool 70'`).
    - `genero`: `'todos'`, `'meninos'` ou `'meninas'`.
    - `secao`: `'mochila'`, `'volta'` (passeio), `'roupas'`, `'higiene'` ou `'acampamento'`.
 3. **Mudar** um item: altere `qtd`, `texto` ou `obs`. **Não mude o `id`**, porque é ele que guarda o que cada pessoa já marcou.

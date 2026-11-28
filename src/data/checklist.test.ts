@@ -11,15 +11,15 @@ describe('checklist', () => {
   });
 
   it('totais por aba (unidade não conta)', () => {
-    expect(itensDaAba('meninos')).toHaveLength(35);
-    expect(itensDaAba('meninas')).toHaveLength(38);
+    expect(itensDaAba('meninos')).toHaveLength(34);
+    expect(itensDaAba('meninas')).toHaveLength(37);
   });
 
   it('mochila dos meninos bate com a lista', () => {
     expect(textos('meninos', 'mochila')).toEqual([
       '3 Camisetas', '2 Calças', '1 Lenço do clube', '5 Cuecas',
       '1 Kit de higiene em frascos pequenos para 2 banhos', '1 Creme dental',
-      '1 Escova de dente', '1 Papel higiênico', '1 Lenço umedecido', '1 Álcool 70',
+      '1 Escova de dente', '1 Papel higiênico', '1 **Pacote** de lenço umedecido com álcool 70',
       '1 Toalha', '1 Chinelo', '1 Garrafa de água', '- Remédios de uso contínuo',
     ]);
   });
@@ -29,7 +29,7 @@ describe('checklist', () => {
     expect(m).toContain('5 Calcinhas');
     expect(m).not.toContain('5 Cuecas');
     expect(m).toEqual(expect.arrayContaining(['2 Tops', '1 Absorventes', '1 Protetor diário']));
-    expect(m).toHaveLength(17);
+    expect(m).toHaveLength(16);
   });
 
   it('peça de banho da volta muda por aba', () => {
@@ -50,7 +50,7 @@ describe('checklist', () => {
   });
 
   it('listas agrupam seções', () => {
-    expect(itensDaLista('mochila', itensDaAba('meninos'))).toHaveLength(17);
+    expect(itensDaLista('mochila', itensDaAba('meninos'))).toHaveLength(16);
     expect(itensDaLista('mala', itensDaAba('meninos'))).toHaveLength(18);
   });
 

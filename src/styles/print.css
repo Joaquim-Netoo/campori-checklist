@@ -6,7 +6,7 @@
   }
   @page { margin: 14mm; }
   body { background: #fff; font-size: 11pt; }
-  .painel, .acoes, .confirmar, .conclusao, .item__nao, .folha__pronta, .etiqueta__furo, .letreiro, .folha__conta { display: none !important; }
+  .abertura, .painel, .acoes, .confirmar, .conclusao, .item__nao, .folha__pronta, .etiqueta__furo, .letreiro, .folha__conta { display: none !important; }
   .topo { padding: 0; }
   .topo__dentro { display: block; }
   .etiqueta { clip-path: none; padding: 0; max-width: none; }
@@ -24,7 +24,7 @@
   .folha__kg { box-shadow: inset 0 0 0 1pt #000; background: #fff; } /* taste-skill-ignore: impressão P&B */
   .item { break-inside: avoid; }
   .item__linha { min-height: 0; padding: 3pt 0; grid-template-columns: 2.5rem 1fr 16pt; }
-  .item__qtd { font-size: 14pt; color: #000; opacity: 1 !important; }
+  .item__qtd { width: auto; height: auto; background: none; font-size: 14pt; color: #000; opacity: 1 !important; }
   /* quadradinho vazio para marcar à caneta, ignora o estado salvo */
   .item__caixa { width: 14pt; height: 14pt; background: #fff !important; box-shadow: inset 0 0 0 1.5pt #000 !important; } /* taste-skill-ignore: quadradinho para caneta */
   .item__caixa svg { display: none; }

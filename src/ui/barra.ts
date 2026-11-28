@@ -1,4 +1,5 @@
 import type { Progresso } from '../state/progresso';
+import { contarPct } from './animacoes';
 
 export function atualizarBarra(p: Progresso): void {
   const barra = document.querySelector<HTMLElement>('.barra')!;
@@ -11,7 +12,7 @@ export function atualizarBarra(p: Progresso): void {
     completo ? `Completo, ${p.total} de ${p.total} itens` : `${p.pct}%, ${p.resolvidos} de ${p.total} itens`,
   );
   barra.querySelector<HTMLElement>('.barra__cheio')!.style.transform = `scaleX(${p.total ? p.resolvidos / p.total : 0})`;
-  barra.querySelector('.barra__pct')!.textContent = completo ? 'Completo' : `${p.pct}%`;
+  contarPct(barra.querySelector<HTMLElement>('.barra__pct')!, p.pct, completo);
   barra.querySelector('.barra__conta')!.textContent = `${p.resolvidos} de ${p.total} itens`;
   barra.querySelector<HTMLElement>('.barra__selo')!.hidden = !completo;
   barra.querySelector<HTMLElement>('.barra__ver')!.hidden = !completo;

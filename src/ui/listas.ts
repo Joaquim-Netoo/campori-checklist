@@ -3,6 +3,8 @@ import type { Estado, Marca } from '../state/estado';
 
 const ENTIDADES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ENTIDADES[c]);
+/** Escapa e transforma **palavra** em negrito (destaque escrito no arquivo de dados). */
+const comDestaque = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 function itemHTML(i: Item, marca: Marca | undefined): string {
   const id = `item-${i.id}`;
@@ -18,7 +20,7 @@ function itemHTML(i: Item, marca: Marca | undefined): string {
   <input class="item__check vh" type="checkbox" id="${id}" data-item="${i.id}"${marca === 'marcado' ? ' checked' : ''}>
   <label class="item__linha" for="${id}">
     ${qtd}
-    <span class="item__texto">${esc(i.texto)}${opcional}${obs}</span>
+    <span class="item__texto">${comDestaque(i.texto)}${opcional}${obs}</span>
     <span class="item__caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
   </label>${naoPreciso}
 </li>`;

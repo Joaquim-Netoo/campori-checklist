@@ -11,6 +11,17 @@ Checklist de viagem · Escudeiros de Cristo · Campori Barretos
 | 3 | Data da saída | **2 de janeiro de 2027**, citada **uma única vez** (texto abaixo da faixa dos 12 dias) | Os quadradinhos da faixa não levam data. |
 | 4 | Hospedagem | **GitHub Pages**, deploy por GitHub Actions | |
 
+## Mudanças pedidas depois da publicação (28/11/2026)
+
+| # | Pedido | O que foi feito |
+|---|---|---|
+| 5 | Juntar álcool 70 e lenço umedecido, com ênfase em pacote | Um item só: **"1 Pacote de lenço umedecido com álcool 70"** (palavra *Pacote* em negrito) e a observação "Um pacote só: não precisa levar álcool à parte". Mantém o `id` do lenço (quem marcou o lenço continua marcado). Totais: 34 itens (meninos) e 37 (meninas). |
+| 6 | Melhorar a fonte dos números e centralizar | O zero da Atkinson é cortado ("7Ø"); os algarismos do texto agora vêm da Archivo (subset só com 0–9 e %, ~3 KB por peso, via `unicode-range`). A quantidade de cada item fica centralizada numa plaquinha de largura fixa com algarismos tabulares. |
+| 7 | Animações com GSAP | GSAP + ScrollTrigger agora fazem parte do carregamento inicial (pedido explícito; o briefing original deixava o GSAP só para os 100%). Uma entrada por seção, disparada uma vez; contagem do % da barra; tudo desligado com "reduzir movimento". |
+| 8 | Tela de carregamento com a logo do clube | Logo extraída do PDF enviado (JPEG 1343×1600), fundo preto trocado por transparência só a partir das bordas, salva em WebP (26 KB / 12 KB). Aparece **uma vez por sessão** (recarregar não mostra de novo), fica no mínimo 0,9 s e no máximo 2,5 s, e sobe como cortina. Se o script falhar, um CSS de reserva a tira da frente em 3,5 s. |
+
+Custo medido: JS inicial foi de 5,7 KB para 51 KB gzip (GSAP + ScrollTrigger). Lighthouse celular: Performance 99, Acessibilidade 100, Boas práticas 100, SEO 100; LCP 1,9 s (antes 1,0 s, porque a página fica atrás da abertura).
+
 ## Consequências no cálculo da barra
 
 Conta: Mochila + grupo "Para a volta (passeio)" + Mala (roupas e higiene) + Área de acampamento.

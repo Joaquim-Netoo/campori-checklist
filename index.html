@@ -18,8 +18,20 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- a abertura com a logo aparece uma vez por sessão -->
+    <script>try{if(sessionStorage.getItem('campori-abertura-vista'))document.documentElement.classList.add('ja-abriu')}catch(e){}</script>
   </head>
   <body>
+    <div class="abertura" aria-hidden="true">
+      <div class="abertura__conteudo">
+        <img class="abertura__logo" src="/logo-escudeiros-240.webp" srcset="/logo-escudeiros-240.webp 1x, /logo-escudeiros.webp 2x" width="202" height="240" alt="" fetchpriority="high" />
+        <p class="abertura__nome">Campori Barretos</p>
+        <div class="abertura__dias">
+          <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+        </div>
+      </div>
+    </div>
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-mochila" viewBox="0 0 24 24"><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M5 12h14M9 21v-5h6v5"/></symbol>
       <symbol id="i-mala" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M8 7v13M16 7v13"/></symbol>
@@ -78,7 +90,7 @@
         <p class="barra__texto">
           <span class="barra__selo" hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
           <strong class="barra__pct num">0%</strong>
-          <span class="barra__conta num">0 de 35 itens</span>
+          <span class="barra__conta num">0 de 34 itens</span>
           <button type="button" class="barra__ver" hidden>Ver a mala fechando</button>
         </p>
       </div>
