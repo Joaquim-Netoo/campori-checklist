@@ -210,7 +210,7 @@
 .item__linha:active .item__caixa { transform: scale(0.96); }
 /* marcado: check se desenha em 200 ms; desmarcar é instantâneo (sem transição no estado padrão) */
 .item__check:checked + .item__linha .item__caixa {
-  background: var(--amarelo); box-shadow: none;
+  background: var(--amarelo); box-shadow: none; /* taste-skill-ignore: remove o contorno */
   transition: transform var(--rapido) var(--ease-out), background-color var(--rapido) var(--ease-out);
 }
 .item__check:checked + .item__linha .item__texto,
