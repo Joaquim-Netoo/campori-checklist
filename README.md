@@ -2,8 +2,8 @@
 
 Checklist de bagagem para o Campori em Barretos. Cada pessoa abre o link no celular, escolhe Meninos ou Meninas e marca o que já guardou. O progresso fica salvo no próprio celular.
 
-- Link dos meninos: `ENDEREÇO_DO_SITE#meninos`
-- Link das meninas: `ENDEREÇO_DO_SITE#meninas`
+- Link dos meninos: `https://joaquim-netoo.github.io/campori-checklist/#meninos`
+- Link das meninas: `https://joaquim-netoo.github.io/campori-checklist/#meninas`
 
 ## Como trocar um item
 
