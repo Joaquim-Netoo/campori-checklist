@@ -76,9 +76,10 @@ export const itens: Item[] = [
   { id: 'higiene-saboneteira', qtd: 1, texto: 'Sabonete em saboneteira', obs: 'Para lavar roupa, se precisar', genero: 'todos', secao: 'higiene' },
   { id: 'higiene-creme-dental', qtd: 1, texto: 'Creme dental', genero: 'todos', secao: 'higiene' },
   { id: 'higiene-escova', qtd: 1, texto: 'Escova de dente', genero: 'todos', secao: 'higiene' },
+  { id: 'pessoais-desodorante', qtd: 1, texto: 'Desodorante', genero: 'todos', secao: 'higiene' },
+  { id: 'higiene-perfume', qtd: 1, texto: 'Perfume', genero: 'todos', secao: 'higiene' },
 
   // MALA · ITENS PESSOAIS
-  { id: 'pessoais-desodorante', qtd: 1, texto: 'Desodorante ou perfume', genero: 'todos', secao: 'pessoais' },
   { id: 'pessoais-biblia', qtd: 1, texto: 'Bíblia', genero: 'todos', secao: 'pessoais' },
   { id: 'pessoais-licao', qtd: 1, texto: 'Lição da Escola Sabatina', genero: 'todos', secao: 'pessoais' },
   { id: 'pessoais-garrafa-ferro', qtd: 1, texto: 'Garrafa de ferro', obs: 'Vai na mala. No ônibus, só a garrafa que não é de ferro', genero: 'todos', secao: 'pessoais' },

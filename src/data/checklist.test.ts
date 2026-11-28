@@ -11,8 +11,8 @@ describe('checklist', () => {
   });
 
   it('totais por aba (unidade não conta)', () => {
-    expect(itensDaAba('meninos')).toHaveLength(42);
-    expect(itensDaAba('meninas')).toHaveLength(46);
+    expect(itensDaAba('meninos')).toHaveLength(43);
+    expect(itensDaAba('meninas')).toHaveLength(47);
   });
 
   it('mochila dos meninos bate com a lista', () => {
@@ -53,7 +53,8 @@ describe('checklist', () => {
     const roupas = textos('meninos', 'roupas');
     expect(roupas).toEqual(expect.arrayContaining(['5 Calças', '5 Shorts', '1 Capa de chuva']));
     expect(itens.find((i) => i.id === 'roupas-shorts')?.obs).toBe('Use a modéstia cristã na escolha');
-    expect(textos('meninas', 'pessoais')).toEqual(['1 Desodorante ou perfume', '1 Bíblia', '1 Lição da Escola Sabatina', '1 Garrafa de ferro']);
+    expect(textos('meninos', 'higiene')).toEqual(expect.arrayContaining(['1 Desodorante', '1 Perfume']));
+    expect(textos('meninas', 'pessoais')).toEqual(['1 Bíblia', '1 Lição da Escola Sabatina', '1 Garrafa de ferro']);
   });
 
   it('só remédios é opcional', () => {
@@ -62,7 +63,7 @@ describe('checklist', () => {
 
   it('listas agrupam seções', () => {
     expect(itensDaLista('mochila', itensDaAba('meninos'))).toHaveLength(18);
-    expect(itensDaLista('mala', itensDaAba('meninos'))).toHaveLength(24);
+    expect(itensDaLista('mala', itensDaAba('meninos'))).toHaveLength(25);
   });
 
   it('unidade é só informativa', () => {
