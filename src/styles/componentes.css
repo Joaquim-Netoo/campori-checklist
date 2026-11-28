@@ -149,23 +149,29 @@
 
 /* ── Folhas: Mochila e Mala ─────────────────────────────── */
 .folha {
-  background: var(--papel); border-radius: var(--raio); border-top: 10px solid var(--amarelo);
-  padding: 20px 16px 24px; container-type: inline-size;
+  --pad: 16px;
+  background: var(--papel); border-radius: var(--raio); overflow: hidden;
+  padding: 0 var(--pad) 24px; container-type: inline-size;
 }
-.folha--mala { border-top-color: var(--azul-bloco, var(--azul)); }
-.folha__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* cabeçalho = campo de cor cheio, como a faixa da etiqueta: amarelo é mochila, azul é mala (mesmo código da faixa dos dias) */
+.folha__cabeca {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  margin: 0 calc(-1 * var(--pad)); padding: 22px var(--pad) 18px;
+  background: var(--amarelo); color: var(--tinta-fixa);
+}
+.folha--mala .folha__cabeca { background: var(--azul-campo); color: #fff; }
 /* palavra-etiqueta que ocupa a largura da folha */
 /* MOCHILA mede 6,06× o corpo e MALA 3,72×: 16cqi e 26cqi enchem ~97% da folha sem vazar */
-.folha__titulo { width: 100%; font-size: min(16cqi, 6.5rem); text-transform: uppercase; color: var(--azul-texto); line-height: 0.85; }
+.folha__titulo { width: 100%; font-size: min(16cqi, 6.5rem); text-transform: uppercase; line-height: 0.85; }
 .folha--mala .folha__titulo { font-size: min(26cqi, 10.5rem); }
 .folha__conta { font-weight: 700; }
-.folha__kg { background: var(--amarelo); color: var(--tinta-fixa); font-weight: 700; padding: 4px 10px; border-radius: var(--raio); }
-.folha__pronta { background: var(--azul); color: #fff; font-weight: 700; padding: 2px 12px; border-radius: 999px; }
+.folha__kg { background: var(--amarelo); color: var(--tinta-fixa); font-weight: 700; padding: 6px 12px; border-radius: var(--raio); line-height: 1.3; }
+.folha__pronta { background: var(--papel); color: var(--tinta); font-weight: 700; padding: 6px 14px; border-radius: 999px; line-height: 1.3; }
 .folha__pronta[hidden] { display: none; }
 .folha__pronta.pulsa { animation: pulso 400ms var(--ease-out) 1; }
 @keyframes pulso { 40% { transform: scale(1.14); } }
-.folha__sub { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--tinta-2); }
-@media (min-width: 768px) { .folha { padding: 28px 28px 32px; } }
+.folha__sub { display: flex; gap: 8px; align-items: center; margin-top: 16px; color: var(--tinta-2); }
+@media (min-width: 768px) { .folha { --pad: 28px; padding-bottom: 32px; } .folha__cabeca { padding-top: 28px; padding-bottom: 22px; } }
 
 .grupo + .grupo { margin-top: 28px; }
 .grupo__cabeca {
@@ -226,7 +232,7 @@
 /* ── Itens da unidade (informativo) ─────────────────────── */
 .unidade { margin-top: 28px; background: var(--fundo); border-radius: var(--raio); padding: 16px; }
 .unidade__cabeca { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.unidade__selo { font-size: var(--t-pequeno); font-weight: 700; background: var(--papel); padding: 3px 10px; border-radius: var(--raio); }
+.unidade__selo { font-size: var(--t-pequeno); font-weight: 700; background: var(--papel); padding: 6px 10px; border-radius: var(--raio); line-height: 1.3; }
 .unidade__texto { margin-top: 8px; }
 .unidade__lista { margin-top: 8px; padding-left: 1.25em; list-style: disc; }
 .unidade__lista li { padding: 2px 0; }
@@ -234,7 +240,7 @@
 /* ── Camisetas ──────────────────────────────────────────── */
 .camisetas__cabeca { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
 .camisetas__titulo { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); color: var(--azul-texto); max-width: 16ch; }
-.camisetas__selo { background: var(--papel); font-weight: 700; padding: 4px 10px; border-radius: var(--raio); }
+.camisetas__selo { background: var(--papel); font-weight: 700; padding: 6px 12px; border-radius: var(--raio); line-height: 1.3; }
 .camisetas__trechos { display: grid; gap: 20px; margin-top: 20px; }
 @media (min-width: 768px) {
   .camisetas__trechos { grid-template-columns: 1fr 1fr; align-items: start; }
