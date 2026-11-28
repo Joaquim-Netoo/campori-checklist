@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checklist da viagem · Escudeiros de Cristo</title>
+    <meta name="description" content="Checklist da mochila e da mala dos Escudeiros de Cristo para o Campori em Barretos. Marque o que já guardou." />
+    <meta name="theme-color" content="#3b5b8a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-125-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-next-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Checklist da viagem · Campori Barretos" />
+    <meta property="og:description" content="Mochila para o ônibus, mala para o Campori. Marque o que já está guardado." />
+    <meta property="og:url" content="https://joaquim-netoo.github.io/campori-checklist/" />
+    <meta property="og:image" content="https://joaquim-netoo.github.io/campori-checklist/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-mochila" viewBox="0 0 24 24"><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M5 12h14M9 21v-5h6v5"/></symbol>
+      <symbol id="i-mala" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M8 7v13M16 7v13"/></symbol>
+      <symbol id="i-onibus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M8 6.5h8M7 18v2.5M17 18v2.5"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></symbol>
+      <symbol id="i-barraca" viewBox="0 0 24 24"><path d="M3 20 12 4l9 16H3zM12 12.5 9 20M12 12.5l3 7.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    </svg>
+
+    <header class="topo">
+      <div class="topo__dentro">
+      <div class="etiqueta">
+        <span class="etiqueta__furo" aria-hidden="true"></span>
+        <p class="etiqueta__clube">Escudeiros de Cristo · Campori Barretos</p>
+        <h1 class="etiqueta__titulo">Checklist da viagem</h1>
+        <p class="etiqueta__texto">Marque o que já está guardado. O progresso fica salvo neste celular.</p>
+        <div class="etiqueta__canhoto">
+          <ol class="dias" aria-label="Os 12 dias da viagem">
+            <li class="dias__fase dias__fase--mochila" style="--n:3">
+              <span class="dias__blocos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="dias__rotulo"><svg class="ico" aria-hidden="true"><use href="#i-onibus"/></svg>Ônibus<span class="dias__sep"> · </span><span class="dias__bagagem">mochila</span></span>
+              <span class="dias__quando">Dias 1 a 3</span>
+            </li>
+            <li class="dias__fase dias__fase--mala" style="--n:6">
+              <span class="dias__blocos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="dias__rotulo"><svg class="ico" aria-hidden="true"><use href="#i-barraca"/></svg>Campori<span class="dias__sep"> · </span><span class="dias__bagagem">mala</span></span>
+              <span class="dias__quando">Dias 4 a 9</span>
+            </li>
+            <li class="dias__fase dias__fase--mochila" style="--n:3">
+              <span class="dias__blocos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="dias__rotulo"><svg class="ico" aria-hidden="true"><use href="#i-onibus"/></svg>Ônibus<span class="dias__sep"> · </span><span class="dias__bagagem">mochila</span></span>
+              <span class="dias__quando">Dias 10 a 12</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="topo__lado">
+        <p class="letreiro" aria-label="De Porto Velho a Barretos">
+          <span>Porto Velho</span>
+          <svg class="letreiro__seta" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M29 2l7 6-7 6"/></svg>
+          <span>Barretos</span>
+        </p>
+        <p class="topo__saida">Saída de Porto Velho em 2 de janeiro de 2027. A mala vai no bagageiro e não abre na estrada.</p>
+      </div>
+      </div>
+    </header>
+
+    <div class="painel">
+      <div class="abas" role="group" aria-label="Escolha a lista">
+        <button type="button" class="aba" data-aba="meninos" aria-pressed="true">Meninos</button>
+        <button type="button" class="aba" data-aba="meninas" aria-pressed="false">Meninas</button>
+      </div>
+      <div class="barra" data-faixa="vermelho">
+        <div class="barra__trilha" role="progressbar" aria-label="Bagagem pronta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="barra__cheio"></div>
+        </div>
+        <p class="barra__texto">
+          <span class="barra__selo" hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <strong class="barra__pct num">0%</strong>
+          <span class="barra__conta num">0 de 35 itens</span>
+          <button type="button" class="barra__ver" hidden>Ver a mala fechando</button>
+        </p>
+      </div>
+    </div>
+
+    <main class="conteudo">
+      <section class="folha folha--mochila" aria-labelledby="t-mochila">
+        <div class="folha__cabeca">
+          <h2 id="t-mochila" class="folha__titulo">Mochila</h2>
+          <p class="folha__conta num" data-conta="mochila"></p>
+          <span class="folha__pronta" data-pronta="mochila" hidden>Pronta</span>
+        </div>
+        <p class="folha__sub"><svg class="ico" aria-hidden="true"><use href="#i-mochila"/></svg>Vai com você no ônibus, na ida e na volta.</p>
+        <div data-lista="mochila"></div>
+      </section>
+
+      <section class="camisetas" aria-labelledby="t-camisetas"></section>
+
+      <section class="folha folha--mala" aria-labelledby="t-mala">
+        <div class="folha__cabeca">
+          <h2 id="t-mala" class="folha__titulo">Mala</h2>
+          <span class="folha__kg">Até 10 kg</span>
+          <p class="folha__conta num" data-conta="mala"></p>
+          <span class="folha__pronta" data-pronta="mala" hidden>Pronta</span>
+        </div>
+        <p class="folha__sub"><svg class="ico" aria-hidden="true"><use href="#i-mala"/></svg>Fica no bagageiro e só abre no Campori.</p>
+        <div data-lista="mala"></div>
+        <aside class="unidade" aria-labelledby="t-unidade"></aside>
+      </section>
+    </main>
+
+    <section class="acoes" aria-label="Compartilhar e recomeçar">
+      <div class="acoes__dentro">
+        <a class="botao botao--principal" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+        <button type="button" class="botao" data-copiar>Copiar link</button>
+        <button type="button" class="botao botao--leve" data-desmarcar>Desmarcar tudo</button>
+        <p class="acoes__retorno" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p class="rodape__nome">Escudeiros de Cristo · Campori Barretos</p>
+      <p>Dúvidas? Fale com a diretoria do clube.</p>
+    </footer>
+
+    <dialog class="confirmar" id="confirmar" aria-labelledby="t-confirmar">
+      <p id="t-confirmar" class="confirmar__texto">Desmarcar todos os itens desta aba?</p>
+      <div class="confirmar__botoes">
+        <button type="button" class="botao botao--perigo" data-confirmar>Desmarcar</button>
+        <button type="button" class="botao botao--sobre-papel" data-cancelar>Cancelar</button>
+      </div>
+    </dialog>
+
+    <dialog class="conclusao" id="conclusao" aria-modal="true" aria-labelledby="t-conclusao">
+      <div class="conclusao__palco">
+        <svg class="conclusao__fallback" viewBox="0 0 240 170" role="img" aria-label="Mala fechada com cintas amarelas" hidden>
+          <ellipse cx="120" cy="158" rx="92" ry="9" fill="#17233a" opacity="0.15"/>
+          <path d="M96 40V28a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v12" fill="none" stroke="#17233a" stroke-width="7" stroke-linecap="round"/>
+          <rect x="24" y="40" width="192" height="112" rx="12" fill="#3b5b8a"/>
+          <rect x="24" y="84" width="192" height="6" fill="#2e4a73"/>
+          <rect x="66" y="40" width="18" height="112" fill="#f2b33d"/>
+          <rect x="156" y="40" width="18" height="112" fill="#f2b33d"/>
+          <rect x="62" y="78" width="26" height="18" rx="3" fill="#17233a"/>
+          <rect x="152" y="78" width="26" height="18" rx="3" fill="#17233a"/>
+          <path d="M24 56v-4a12 12 0 0 1 12-12h4M216 56v-4a12 12 0 0 0-12-12h-4M24 136v4a12 12 0 0 0 12 12h4M216 136v4a12 12 0 0 1-12 12h-4" fill="none" stroke="#17233a" stroke-width="6"/>
+        </svg>
+      </div>
+      <h2 id="t-conclusao" class="conclusao__titulo"><span class="conclusao__check"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Checklist completo</h2>
+      <p class="conclusao__texto">Mochila e mala prontas para o Campori.</p>
+      <button type="button" class="botao botao--principal conclusao__voltar">Voltar para a lista</button>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

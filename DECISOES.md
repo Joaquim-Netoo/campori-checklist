@@ -20,17 +20,42 @@ Não conta: plano de camisetas e itens da unidade.
 ## Fontes
 
 - **Títulos:** Archivo (variável, largura 125, peso 800): letreiro de ônibus / etiqueta impressa.
-- **Leitura:** Atkinson Hyperlegible Next (400/700); reserva: Atkinson Hyperlegible.
+- **Leitura:** Atkinson Hyperlegible Next (400/700). A reserva (Atkinson Hyperlegible) não foi necessária: a Next baixou normalmente.
+- Arquivos woff2 só com o subset latin (acentos do português), hospedados em `public/fonts`: 14 + 12 + 12 KB. Preload só de Archivo 800 e Atkinson 400.
 - Fontes sorteadas pela design-taste-frontend (Bodoni Moda/Jost; Libre Franklin/Source Serif 4) foram recusadas: não lembram ônibus e serifa/didone prejudica leitura no celular.
 
 Plano visual completo: `.decibel/specs/2026-11-28-plano-visual.md`.
 
+## Decisões visuais tomadas durante a construção
+
+- **Letreiro "Porto Velho → Barretos"** ao lado da etiqueta, em amarelo sobre o azul: preenche a metade vazia do topo no desktop com algo da própria viagem (letreiro de destino do ônibus).
+- **Cabeçalho das folhas em campo de cor cheio** (MOCHILA em tinta sobre amarelo, MALA em branco sobre azul), no lugar de uma faixa grossa no topo do cartão, que o audit do impeccable apontou como padrão genérico. Repete o código de cores da faixa dos 12 dias.
+- **Desktop:** Mochila e camisetas na coluna da esquerda, Mala na da direita, para as colunas terminarem juntas.
+- **Faixa dos dias no celular:** rótulos em duas linhas ("Ônibus" / "mochila") e sem ícone abaixo de 480 px, para caber em 3 de 12 colunas.
+
 ## Skills
 
-Instaladas e disponíveis: design-taste-frontend, impeccable, gsap-*, threejs-*, emil-design-eng.
+| Skill | Uso |
+|---|---|
+| superpowers:brainstorming | Confirmação das 4 decisões numa mensagem só. |
+| design-taste-frontend | Direção `page-is-the-object` (seed 714331121): a página é a etiqueta de bagagem. Lint de padrões banidos: 0 FAIL (padrões justificados anotados com `taste-skill-ignore`). |
+| frontend-design | Plano de tokens, tipo e layout e revisão contra o briefing. |
+| superpowers:writing-plans / executing-plans | `PLANO.md` e execução com testes primeiro. |
+| emil-design-eng | Revisão das microinterações: entrada dos modais com `@starting-style` (0.96 → 1, 200 ms), desmarcar instantâneo de verdade, hover só com ponteiro fino. |
+| impeccable (audit) | Detector: 3 achados corrigidos (faixa grossa em cartão arredondado, padding apertado nos selos, palavra sozinha na última linha). Depois: 0 achados. |
 
 Usadas com ressalvas:
-- **design-taste-frontend:** usada para a direção (`page-is-the-object`: a página é a etiqueta de bagagem). Não segui o piso de 4 fotos reais nem o piso de 8 elementos animados / cortina no rodapé: o briefing pede clareza, uma animação por seção no máximo e Lighthouse ≥ 90.
+- **design-taste-frontend:** não segui o piso de 4 fotos reais nem o piso de 8 elementos animados / cortina no rodapé: o briefing pede clareza, uma animação por seção no máximo e Lighthouse ≥ 90.
 
-Não usadas:
-- Decibel Designer (pensamento lateral do brainstorming): ferramenta não disponível neste ambiente.
+Decidi não usar:
+- **gsap-\* e threejs-\***: a timeline tem 7 tweens com a API central do GSAP e a cena usa só primitivas do Three.js (RoundedBoxGeometry, luz hemisférica + direcional). As skills não acrescentariam nada a isso; o resultado foi conferido por screenshots quadro a quadro.
+- **gsap ScrollTrigger:** nenhuma animação de rolagem (o briefing proíbe animar tudo no scroll).
+- **Decibel Designer** (pensamento lateral do brainstorming): ferramenta não disponível neste ambiente.
+- **chrome-devtools MCP:** não disponível. No lugar: `playwright-core` dirigindo o Chrome instalado (`scripts/shots.mjs`, `scripts/validar.mjs`) e Lighthouse via `npx`.
+
+## Verificação (28/11/2026)
+
+- Testes da lógica (Vitest): 34 passando.
+- Validação ponta a ponta (`scripts/validar.mjs`, build de produção): tudo certo — conteúdo das duas abas, faixas de cor 25/28/74/77/97/100%, persistência, abas independentes, `#meninas` direto, "Não preciso", 100% abre a mala 3D, Esc fecha e libera o canvas, recarregar em 100% não dispara, "Ver a mala fechando", desmarcar com confirmação, WhatsApp, copiar link, reduced motion e chunk 3D bloqueado mostram o SVG, three/gsap fora do carregamento inicial, sem CDN, teclado, página sem localStorage.
+- Lighthouse celular: Performance 100, Acessibilidade 100, Boas práticas 100, SEO 100 (LCP 1,0 s, CLS 0, TBT 0 ms).
+- JS inicial: 5,7 KB gzip. Chunk 3D (sob demanda): 160 KB gzip.
