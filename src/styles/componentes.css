@@ -292,6 +292,7 @@
 .conclusao__palco { height: clamp(220px, 52vw, 320px); display: grid; place-items: center; }
 .conclusao__palco canvas { display: block; width: 100% !important; height: 100% !important; }
 .conclusao__fallback { width: 72%; }
+.conclusao__fallback[hidden] { display: none; } /* [hidden] não vale para <svg> no estilo padrão */
 .conclusao__titulo { display: flex; gap: 12px; align-items: center; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); color: var(--azul-texto); }
 .conclusao__check { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--amarelo); color: var(--tinta-fixa); flex: none; }
 .conclusao__check .ico { width: 26px; height: 26px; stroke-width: 3; }

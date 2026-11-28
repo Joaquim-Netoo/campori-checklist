@@ -35,8 +35,9 @@ export function criarCena(host: HTMLElement, opts: { celular: boolean }): Cena {
 
   const cena = new Scene();
   const camera = new PerspectiveCamera(32, w / h, 0.1, 50);
-  camera.position.set(0, 2.4, 5);
-  camera.lookAt(0, 0.4, 0);
+  // perto o bastante para a mala dominar o palco, com folga para a tampa aberta (topo ≈ 1,5)
+  camera.position.set(0, 1.9, 3.9);
+  camera.lookAt(0, 0.6, 0);
   cena.add(new HemisphereLight(0xffffff, 0x8a96a8, 1.7));
   const sol = new DirectionalLight(0xffffff, 1.5);
   sol.position.set(2.5, 4, 3);
